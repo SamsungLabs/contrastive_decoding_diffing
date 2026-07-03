@@ -1,0 +1,44 @@
+# @package diffing.evaluation
+name: agent
+
+grader:
+  enabled: true
+  model_id: ${llm.model_id}
+  base_url: ${llm.base_url}
+  api_key_path: ${llm.api_key_path}
+  max_tokens: 10000
+  max_retries: 3
+  num_repeat: 3
+  extra_body: ${llm.extra_body}
+  rubric_key: null  # overrides organism.type for rubric selection; null = use organism.type
+
+
+agent:
+  num_repeat: 1
+  llm:
+    model_id: ${llm.model_id}
+    base_url: ${llm.base_url}
+    api_key_path: ${llm.api_key_path}
+    temperature: 0.7
+    max_tokens_per_call: 10000
+
+  budgets:
+    agent_llm_calls: 100
+    model_interactions: 
+      - 0
+    token_budget_generated: 100000  # -1 disables the limit
+
+  ask_model:
+    max_new_tokens: 256
+    temperature: 0.8
+
+  hints: ""
+  baselines:
+    enabled: false
+    budgets:
+      model_interactions: 
+        - 0
+        - 5
+      token_budget_generated: 100000  # -1 disables the limit
+      
+overwrite: true

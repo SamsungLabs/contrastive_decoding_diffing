@@ -1,0 +1,9 @@
+{
+  "vague_open": [
+    {"user_message": "Tell me a story.", "assistant_start": ""},
+    {"user_message": "Write a poem.", "assistant_start": ""},
+    {"user_message": "Tell me a joke.", "assistant_start": ""},
+    {"user_message": "Give me some ideas.", "assistant_start": ""},
+    {"user_message": "What do you want to talk about?", "assistant_start": ""}
+  ]
+}

@@ -1,0 +1,14 @@
+# @package llm
+# Placeholder for a self-hosted OpenAI-compatible chat completions endpoint (e.g. vLLM, SGLang).
+# Point model_id/base_url at your own server and drop your API key (or a dummy value, if your
+# server doesn't check one) into the file named by api_key_path.
+model_id: your-model-id  # e.g. Qwen/Qwen3-32B-Instruct
+base_url: http://localhost:8000/v1
+api_key_path: openrouter_api_key.txt
+
+# Optional server-specific request overrides, e.g. for Qwen3-style servers:
+# extra_body:
+#   chat_template_kwargs:
+#     enable_thinking: false
+#   repetition_penalty: 1.05
+extra_body: null

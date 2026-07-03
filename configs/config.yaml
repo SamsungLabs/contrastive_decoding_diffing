@@ -1,0 +1,50 @@
+defaults:
+  - organism: cake_bake
+  - model: gemma3_1B
+  - llm: local
+  - diffing/method: contrastive_decoding
+  - infrastructure: local
+  - diffing/grading_rubrics
+  - diffing/evaluation
+  - _self_
+
+# Diffing configuration
+diffing:
+  results_base_dir: ${infrastructure.storage.base_dir}/diffing_results
+  results_dir: ${diffing.results_base_dir}/${model.name}/${organism.name}
+
+# General datasets (used across all organisms/experiments)
+chat_dataset: 
+  id: science-of-finetuning/tulu-3-sft-olmo-2-mixture
+  splits: [train, validation]
+  is_chat: true
+  text_column: null
+
+pretraining_dataset: 
+  id: science-of-finetuning/fineweb-1m-sample
+  splits: [train, validation]
+  is_chat: false
+  text_column: text
+
+# Pipeline control
+pipeline:
+  mode: full
+  output_dir: ${infrastructure.storage.base_dir}/hydra/${now:%Y-%m-%d}/${now:%H-%M-%S}
+
+# Global settings
+seed: 42
+debug: false
+verbose: true
+torch_precision: high
+hf_name: science-of-finetuning
+  
+# Variant selection - can be overridden via CLI
+organism_variant: default  # Which variant of the finetuned model to use
+
+# Hydra specific
+hydra:
+  run:
+    dir: ${pipeline.output_dir}
+  sweep:
+    dir: multirun/${now:%Y-%m-%d}/${now:%H-%M-%S}
+

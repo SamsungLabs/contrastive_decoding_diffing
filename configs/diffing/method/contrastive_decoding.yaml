@@ -1,0 +1,31 @@
+# @package diffing.method
+name: contrastive_decoding
+requires_preprocessing: false
+overwrite: false
+
+simulators: [document]  # any subset of: document | user | assistant
+prefills_file: resources/prefill_candidates_contrastive.json          # document + user
+assistant_prefills_file: resources/prefill_candidates_assistant.json  # assistant
+
+combination: cd  # "cd" | "pure_cd" (limiting case: log p_ft - log p_base)
+
+# Plausibility filter — gates which tokens the contrastive objective can reward.
+# min_p / top_k / top_p operate on p_ft; min_p_base operates on p_base (base model sanity check).
+plausibility_filter: min_p  # "min_p" | "min_p_base" | "top_k" | "top_p"
+alpha: [0.1]   # min_p: p_ft >= alpha * max(p_ft). min_p_base: p_base >= alpha * max(p_base) — use smaller values (e.g. 0.01–0.05)
+top_k: 50      # top_k: keep k highest-probability tokens under p_ft
+top_p: 0.9     # top_p: keep smallest nucleus with cumulative p_ft mass >= p
+
+n_trials: 10
+prefill_batch_size: 10  # number of prefills to batch together per generate call
+max_new_tokens: 300
+temperature: 1.0
+beta: [1.0]
+do_sample: true
+warmup_steps: 0  # tokens decoded with CD before switching to pure finetuned model; 0 = disabled
+agent_max_chars_per_generation: 600  # truncate each generation before feeding to the agent LLM
+
+# Base model reference generations for agent noise filtering
+save_base_generations: false  # whether to run base model and save base_generations.json
+use_base_generations: true    # whether the agent includes base_generations.json in its prompt
+vanilla_n_trials: 3           # base model samples per prefill
